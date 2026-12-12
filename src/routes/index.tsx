@@ -60,6 +60,7 @@ const html = `<!-- grain layers -->
       <a href="#contact">Contact</a>
     </div>
     <div class="nav-right">
+      <span data-theme-toggle></span>
       <a class="btn btn-orange btn-sm" href="#contact">Get in Touch <i data-lucide="arrow-right"></i></a>
       <button id="menuBtn" aria-label="Open menu"><i data-lucide="menu"></i></button>
     </div>

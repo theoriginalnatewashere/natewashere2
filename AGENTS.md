@@ -17,3 +17,5 @@
 - Scope fixed header positioning to `#nav`, never the `nav` element; project navigation stays in document flow, and legacy hash returns scroll only after the homepage is visible.
 
 - Keep Selected Work editorial overrides separate from shared project data so homepage copy and ordering never change case studies, hero slides, or project navigation.
+- Initialize the theme in the document head; render the shared toggle directly in native navigation and portal it only into legacy HTML, preventing first-paint flashing and hydration races without changing routing.
+- Theme portfolio surfaces through shared CSS variables; keep the mosaic hero's original dark foreground palette scoped to the hero so imagery remains unchanged and readable.

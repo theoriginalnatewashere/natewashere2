@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
@@ -118,6 +119,7 @@ function AboutPage() {
             ))}
           </div>
           <div className="nav-right">
+            <ThemeToggle />
             <a className="btn btn-orange btn-sm" href="/#contact">
               Get in Touch <ArrowRight />
             </a>
