@@ -6,13 +6,13 @@ export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "About — Nathan Supakitchumnan · NATEWASHERE" },
+      { title: "About — Nethan Supakitchumnan · NATEWASHERE" },
       {
         name: "description",
         content:
-          "Nathan Supakitchumnan is a multidisciplinary product and UX designer working across product, data, and human-centered systems.",
+          "Nethan Supakitchumnan is a multidisciplinary product and UX designer working across product, data, and human-centered systems.",
       },
-      { property: "og:title", content: "About — Nathan Supakitchumnan" },
+      { property: "og:title", content: "About — Nethan Supakitchumnan" },
       {
         property: "og:description",
         content:
@@ -334,10 +334,10 @@ function AboutPage() {
                     NATEWASHERE<i className="h-o">.</i>
                   </b>
                   <br />
-                  <small>NATHAN SUPAKITCHUMNAN</small>
+                  <small>NETHAN SUPAKITCHUMNAN</small>
                 </span>
               </a>
-              <p>Portfolio of Nathan Supakitchumnan — designer and builder. Work first, always.</p>
+              <p>Portfolio of Nethan Supakitchumnan — designer and builder. Work first, always.</p>
             </div>
             <div>
               <h4>Explore</h4>
@@ -373,13 +373,12 @@ function AboutPage() {
               <h4>Status</h4>
               <ul>
                 <li>Built by hand — no template</li>
-                <li>Rebuild in progress</li>
                 <li>Work first, always</li>
               </ul>
             </div>
           </div>
           <div className="foot-bottom">
-            <span>© 2025 NATEWASHERE — NATHAN SUPAKITCHUMNAN</span>
+            <span>© {new Date().getFullYear()} NATEWASHERE — NETHAN SUPAKITCHUMNAN</span>
             <span>DESIGNED &amp; BUILT BY NATE</span>
           </div>
         </div>

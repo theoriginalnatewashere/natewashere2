@@ -112,3 +112,58 @@ const PROJECTS=[
     featured:true
   }
 ];
+// Homepage order
+const PROJECT_ORDER=["designing-data-autonomy","emergency-dispatcher-ai-chatbot","wastenot","questions-in-data"];
+PROJECTS.sort((a,b)=>{const i=PROJECT_ORDER.indexOf(a.slug),j=PROJECT_ORDER.indexOf(b.slug);return (i<0?99:i)-(j<0?99:j);});
+
+// Homepage-only editorial content; shared project pages and navigation stay unchanged.
+const SELECTED_WORK_CONTENT = [
+  {
+    slug: "designing-data-autonomy",
+    title: "Designing Data Autonomy",
+    year: "2025",
+    category: "PRODUCT DESIGN / DATA AUTONOMY",
+    summary: "How can people understand and control something they cannot see? Working with Nederlandse Datakluis, I explored how physical products and digital interfaces could make personal data ownership, consent, and access more tangible. The project brought together industrial design, UX research, and systems thinking to develop a personal data pod and its associated interactions.",
+    tags: ["PRODUCT DESIGN", "UX RESEARCH", "SYSTEMS THINKING", "PHYSICAL PROTOTYPING", "HUMAN-AI INTERACTION"],
+    role: "Product Design and UX Research",
+    context: "Master's Thesis / Nederlandse Datakluis",
+    deliverable: "Physical and Digital Prototypes"
+  },
+  {
+    slug: "emergency-dispatcher-ai-chatbot",
+    title: "AI-Assisted Emergency Dispatch",
+    year: "2024",
+    category: "HUMAN-AI INTERACTION / DECISION SUPPORT",
+    summary: "How should AI support professionals making time-critical decisions? I explored an emergency dispatch interface that organizes incoming information, prioritizes relevant details, and supports situational awareness while keeping critical judgments under human control. The project examines the relationship between cognitive load, information hierarchy, and responsible AI interaction.",
+    tags: ["HUMAN-AI INTERACTION", "UX RESEARCH", "INTERACTION DESIGN", "DECISION SUPPORT", "RESPONSIBLE AI"],
+    role: "UX Research and Interaction Design",
+    context: "Master's Data-Driven Design Project",
+    deliverable: "AI Decision-Support Interface Prototype"
+  },
+  {
+    slug: "questions-in-data",
+    title: "Questions in Data",
+    year: "2026",
+    category: "DATA ANALYSIS / INTERACTIVE VISUALIZATION",
+    summary: "I developed four interactive dashboards investigating AI employment trends, professional skills, and urban quality of life. The research spans 1,095 AI-related job listings and 391 European urban areas, combining data processing, analytical reasoning, and interactive visualization to make complex datasets accessible.",
+    tags: ["DATA ANALYSIS", "DATA VISUALIZATION", "DATA PROCESSING", "D3.JS", "INTERACTIVE DEVELOPMENT"],
+    role: "Data Analysis and Visualization Development",
+    context: "Independent Research",
+    deliverable: "Four Live Interactive Dashboards"
+  },
+  {
+    slug: "wastenot",
+    title: "WasteNot",
+    year: "2024",
+    category: "BEHAVIORAL DESIGN / CONSUMER UX",
+    summary: "What influences the decision to buy, use, or discard food? I investigated how affordability, convenience, freshness, and trust shape consumer behavior. These insights informed a mobile application concept that combines surplus-food discovery, personalized recommendations, and AI-assisted decision support to encourage lower-waste choices within everyday routines.",
+    tags: ["BEHAVIORAL DESIGN", "UX RESEARCH", "CONSUMER BEHAVIOR", "MOBILE UX", "AI INTERACTION"],
+    role: "UX Research and Behavioral Design",
+    context: "Master's Data-Driven Design Project",
+    deliverable: "Mobile Application Prototype"
+  }
+];
+const SELECTED_WORK = SELECTED_WORK_CONTENT.flatMap(copy => {
+  const project = PROJECTS.find(project => project.slug === copy.slug);
+  return project ? [{ ...project, ...copy }] : [];
+});

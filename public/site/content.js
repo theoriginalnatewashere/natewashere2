@@ -4,15 +4,15 @@
 
 const SITE = {
   meta: {
-    title: "NATEWASHERE — Nathan Supakitchumnan · Designer & Builder",
-    description: "Portfolio of Nathan Supakitchumnan — designer and builder. Selected work, capabilities, playground experiments, and contact."
+    title: "NATEWASHERE — Nethan Supakitchumnan · Designer & Builder",
+    description: "Portfolio of Nethan Supakitchumnan — designer and builder. Selected work, capabilities, playground experiments, and contact."
   },
 
   hero: {
-    chip1: "SITE REBUILD IN PROGRESS",
+    chip1: "",
     chip2: "PRODUCT / DATA / UX",
     chip3: "HUMAN × OBJECT × SYSTEM",
-    title1Html: 'DATA➕HUMAN<i class="h-o">.</i>',
+    title1Html: 'DATA<span class="hero-plus"><span aria-hidden="true">➕</span><img src="/site/img/isometric-plus.svg" alt="+"></span>HUMAN<i class="h-o">.</i>',
     title2: "NETHAN",
     title3Html: '<span class="sn-full">SUPAKITCHUMNAN</span><span class="sn-short">SU</span><i class="h-o">.</i>',
     sub: ""
@@ -110,7 +110,7 @@ const SITE = {
   },
 
   footer: {
-    blurb: "Portfolio of Nathan Supakitchumnan — designer and builder. Work first, always.",
-    copyright: "© 2026 NATEWASHERE — NATHAN SUPAKITCHUMNAN"
+    blurb: "Portfolio of Nethan Supakitchumnan — designer and builder. Work first, always.",
+    copyright: "© " + new Date().getFullYear() + " NATEWASHERE — NETHAN SUPAKITCHUMNAN"
   }
 };

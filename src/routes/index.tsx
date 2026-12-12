@@ -5,13 +5,13 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "NATEWASHERE — Nathan Supakitchumnan · Designer & Builder" },
+      { title: "NATEWASHERE — Nethan Supakitchumnan · Designer & Builder" },
       {
         name: "description",
         content:
-          "Portfolio of Nathan Supakitchumnan — designer and builder. Selected work, capabilities, playground experiments, and contact.",
+          "Portfolio of Nethan Supakitchumnan — designer and builder. Selected work, capabilities, playground experiments, and contact.",
       },
-      { property: "og:title", content: "NATEWASHERE — Nathan Supakitchumnan" },
+      { property: "og:title", content: "NATEWASHERE — Nethan Supakitchumnan" },
       {
         property: "og:description",
         content:
@@ -95,16 +95,15 @@ const html = `<!-- grain layers -->
 
   <div class="container hero-inner">
     <div class="hero-meta">
-      <span class="chip"><span class="dot"></span> <span id="heroChip1">SITE REBUILD IN PROGRESS</span></span>
       <span class="chip" id="heroChip2">DESIGNER &amp; BUILDER</span>
       <span class="chip" id="heroChip3">SELECTED WORK — 4 PROJECTS</span>
     </div>
     <h1 class="display">
-      <span class="h-line"><span id="heroTitle1">NATEWASHERE<i class="h-o">.</i></span></span>
-      <span class="h-line"><span class="h-outline" id="heroTitle2">NATHAN</span></span>
+      <span class="h-line"><span id="heroTitle1">DATA<span class="hero-plus"><span aria-hidden="true">➕</span><img src="/site/img/isometric-plus.svg" alt="+"></span>HUMAN<i class="h-o">.</i></span></span>
+      <span class="h-line"><span class="h-outline" id="heroTitle2">NETHAN</span></span>
       <span class="h-line"><span id="heroTitle3">SUPAKITCHUMNAN<i class="h-o">.</i></span></span>
     </h1>
-    <p class="hero-sub" id="heroSub">Nathan Supakitchumnan — designer and builder. What follows is an index into the work: who he is, then selected projects, process, experiments, and a way in.</p>
+    <p class="hero-sub" id="heroSub">Nethan Supakitchumnan — designer and builder. What follows is an index into the work: who he is, then selected projects, process, experiments, and a way in.</p>
     <div class="hero-cta">
       <a class="btn btn-orange" href="#work">View Selected Work <i data-lucide="arrow-down"></i></a>
       <a class="btn btn-ghost" href="#about">About Me <i data-lucide="arrow-right"></i></a>
@@ -164,7 +163,7 @@ const html = `<!-- grain layers -->
         <div class="kicker"><b>02</b> SELECTED WORK</div>
         <h2 class="sec-title display">SELECTED <em>WORK.</em></h2>
       </div>
-      <p class="sec-note">Rows expand. Images follow the cursor. Every project opens on its own page.</p>
+      <p class="sec-note">Selected projects exploring how research, data, and emerging technologies inform product design, human interaction, and decision-making.</p>
     </div>
 
     <!-- Project rows injected from PROJECTS data -->
@@ -273,7 +272,7 @@ const html = `<!-- grain layers -->
       <div class="foot-brand">
         <a class="brand" href="#top">
           <svg viewBox="0 0 32 32" fill="currentColor" style="width:22px;height:22px"><path d="M7 24V8h4l10 13.2V8h4v16h-4L11 10.8V24z"/><rect x="26.5" y="21" width="3.5" height="3.5" fill="#ff4d00"/></svg>
-          <span><b style="font-size:1.05rem">NATEWASHERE<i class="h-o">.</i></b><br><small>NATHAN SUPAKITCHUMNAN</small></span>
+          <span><b style="font-size:1.05rem">NATEWASHERE<i class="h-o">.</i></b><br><small>NETHAN SUPAKITCHUMNAN</small></span>
         </a>
         <p id="footerBlurb">Portfolio of Nethan Supakitchumnan — designer and builder. Work first, always.</p>
         <div class="socials">
@@ -304,13 +303,12 @@ const html = `<!-- grain layers -->
         <h4>Status</h4>
         <ul>
           <li>Ready to collaborate</li>
-          <li>Rebuild in progress</li>
           <li>Work first, always</li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
-      <span id="footerCopyright">© 2025 NATEWASHERE — NATHAN SUPAKITCHUMNAN</span>
+      <span id="footerCopyright">© 2026 NATEWASHERE — NETHAN SUPAKITCHUMNAN</span>
       <span>DESIGNED &amp; BUILT BY NATE</span>
     </div>
   </div>

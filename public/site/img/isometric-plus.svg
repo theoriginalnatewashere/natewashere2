@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 146" role="img" aria-labelledby="title">
+  <title id="title">Isometric plus sign</title>
+  <!-- Top faces -->
+  <g fill="#F6DDAE">
+    <path d="M50 20H94L116 6H72Z"/>
+    <path d="M12 58H50L72 44H34Z"/>
+    <path d="M94 58H132L154 44H116Z"/>
+  </g>
+  <!-- Right faces -->
+  <g fill="#D93C65">
+    <path d="M94 20V58L116 44V6Z"/>
+    <path d="M132 58V102L154 88V44Z"/>
+    <path d="M94 102V140L116 126V88Z"/>
+  </g>
+  <!-- Front face -->
+  <path fill="#F17880" d="M50 20H94V58H132V102H94V140H50V102H12V58H50Z"/>
+</svg>

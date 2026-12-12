@@ -44,7 +44,11 @@ function renderEditableContent(){
           ${x.href?`<a class="btn btn-ghost btn-sm" href="${x.href}">${x.cta||'See the Work'} <i data-lucide="arrow-right"></i></a>`:''}
         </div>
       </div>
-    </div>`).join('');
+    </div>
+    <details class="coach-m" data-reveal>
+      <summary><img class="bw" src="${x.image}" alt="" loading="lazy"><span class="cm-t"><span class="idx">0${i+1}</span><b>${x.title}</b><span class="role">${x.role}</span></span><i data-lucide="plus" class="cm-ico"></i></summary>
+      <div class="cm-body"><p>${x.description}</p><ul class="certs">${(x.bullets||[]).map(b=>`<li>${b}</li>`).join('')}</ul></div>
+    </details>`).join('');
 
   const pg=document.getElementById('playgroundGrid');
   if(pg&&Array.isArray(SITE.playground))pg.innerHTML=SITE.playground.map(x=>`
@@ -193,8 +197,15 @@ function setSound(on){
  $('#soundBtn').addEventListener('click',e=>{e.stopPropagation();setSound(!soundOn);});
 
 /* ---------- build selected work rows (data-driven) ---------- */
- $('#workList').innerHTML=PROJECTS.map((p,i)=>`
+ $('#workList').innerHTML=SELECTED_WORK.map((p,i)=>`
   <article class="prog" data-img="${p.thumb}">
+    <a class="prog-m" href="#/work/${p.slug}" aria-label="Open project: ${p.title}">
+      <img src="${p.thumb}" alt="" loading="lazy">
+      <span class="pm-num">0${i+1} · ${p.category}</span>
+      <span class="pm-name">${p.title}</span>
+      <span class="pm-sum">${p.summary}</span>
+      <span class="pm-go">View Project <i data-lucide="arrow-right"></i></span>
+    </a>
     <button class="prog-row" aria-expanded="false" aria-controls="pb-${p.slug}">
       <span class="prog-num">0${i+1}</span>
       <span class="prog-name">${p.title}</span>
@@ -210,10 +221,10 @@ function setSound(on){
         <a class="btn btn-ghost btn-sm" href="#/work/${p.slug}">View Project <i data-lucide="arrow-right"></i></a>
       </div>
       <div class="prog-meta">
-        ${metaRow('Role',p.role)}
-        ${metaRow('Client',p.client)}
+        ${metaRow('My Role',p.role)}
+        ${metaRow('Context',p.context)}
         ${metaRow('Year',p.year)}
-        ${metaRow('Status',p.status)}
+        ${metaRow('Deliverable',p.deliverable)}
       </div>
     </div></div></div>
   </article>`).join('');
@@ -473,4 +484,21 @@ function loop(){
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
+})();
+
+/* ---------- case study reading progress ---------- */
+(function(){
+  const bar=document.createElement('div');bar.id='ppProgress';bar.setAttribute('aria-hidden','true');
+  document.body.appendChild(bar);
+  const root=document.getElementById('ppRoot');
+  function update(){
+    const open=root&&root.style.display==='block'&&root.innerHTML.trim()!=='';
+    document.body.classList.toggle('pp-open',open);
+    if(!open)return;
+    const max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(max>0?Math.min(1,Math.max(0,scrollY/max)):0)+')';
+  }
+  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
+  if(root)new MutationObserver(update).observe(root,{attributes:true,childList:true});
+  update();
 })();
