@@ -19,3 +19,6 @@
 - Keep Selected Work editorial overrides separate from shared project data so homepage copy and ordering never change case studies, hero slides, or project navigation.
 - Initialize the theme in the document head; render the shared toggle directly in native navigation and portal it only into legacy HTML, preventing first-paint flashing and hydration races without changing routing.
 - Theme portfolio surfaces through shared CSS variables; keep the mosaic hero's original dark foreground palette scoped to the hero so imagery remains unchanged and readable.
+- Side-project facts live only in `src/data/side-projects.ts`; the homepage injects escaped cards through comment markers in its legacy HTML and `/side-projects` renders the same data, so nothing is copied into `public/site/*.js`.
+- Keep the homepage `const html` literal free of `${}` interpolation (tests and the legacy scripts read it as plain markup); add dynamic content by replacing a comment marker into `pageHtml`.
+- New native React pages use `SiteChrome` for header, menu and footer; the footer Explore list is repeated in `index.tsx`, `about.tsx` and `SiteChrome.tsx`, so change all three together.

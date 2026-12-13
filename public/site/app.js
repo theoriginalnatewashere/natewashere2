@@ -64,6 +64,8 @@ function renderEditableContent(){
         <span class="pg-arrow">Open dashboard <i data-lucide="arrow-up-right"></i></span>
       </span>
     </a>`).join('');
+  const pgCount=document.getElementById('pgDataCount');
+  if(pgCount&&Array.isArray(SITE.playground))pgCount.textContent='('+SITE.playground.length+')';
 }
 renderEditableContent();
 
@@ -335,6 +337,33 @@ measure();goTo(0);
  $$('[data-social]').forEach(b=>b.addEventListener('click',e=>{
   e.preventDefault();toast(`${b.dataset.social} link goes here — add the real URL`,'link');
 }));
+
+/* ---------- playground switcher: Side Projects / Questions in Data ---------- */
+(function(){
+  const tabs=$$('#playground [role="tab"]');
+  if(!tabs.length)return;
+  function select(tab,focus){
+    tabs.forEach(t=>{
+      const on=t===tab;
+      t.setAttribute('aria-selected',String(on));
+      t.tabIndex=on?0:-1;
+      const panel=document.getElementById(t.getAttribute('aria-controls'));
+      if(panel)panel.hidden=!on;
+    });
+    if(focus)tab.focus();
+  }
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>select(tab,false));
+    tab.addEventListener('keydown',e=>{
+      let next=null;
+      if(e.key==='ArrowRight'||e.key==='ArrowDown')next=tabs[(i+1)%tabs.length];
+      else if(e.key==='ArrowLeft'||e.key==='ArrowUp')next=tabs[(i-1+tabs.length)%tabs.length];
+      else if(e.key==='Home')next=tabs[0];
+      else if(e.key==='End')next=tabs[tabs.length-1];
+      if(next){e.preventDefault();select(next,true);}
+    });
+  });
+})();
 
 /* ---------- mobile menu ---------- */
 function openMenu(on){document.body.classList.toggle('menu-open',on);$('#menu').setAttribute('aria-hidden',String(!on));}

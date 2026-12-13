@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { sideProjects } from "@/data/side-projects";
+import { sideProjectCardsHtml } from "@/data/side-project-cards";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -220,12 +222,27 @@ const html = `<!-- grain layers -->
     <div class="sec-head" data-reveal>
       <div>
         <div class="kicker"><b>05</b> PLAYGROUND</div>
-        <h2 class="sec-title display">QUESTIONS IN <em>DATA.</em></h2>
+        <h2 class="sec-title display">TOOLS &amp; <em>EXPERIMENTS.</em></h2>
       </div>
-      <p class="sec-note">Small investigations into questions I was curious enough to pursue, using data, visualization, and interactive tools to look for answers.</p>
+      <p class="sec-note">Independent products, plus small data investigations into questions I was curious enough to pursue.</p>
     </div>
 
-    <div class="pg-grid" id="playgroundGrid" data-reveal style="--d:.1s"><!-- injected from content.js --></div>
+    <div class="pg-switch" role="tablist" aria-label="Playground views" data-reveal>
+      <button class="pg-tab" type="button" role="tab" id="pgTabSide" aria-controls="pgPanelSide" aria-selected="true">Side Projects <span>(<!--SIDE_PROJECT_COUNT-->)</span></button>
+      <button class="pg-tab" type="button" role="tab" id="pgTabData" aria-controls="pgPanelData" aria-selected="false" tabindex="-1">Questions in Data <span id="pgDataCount">(3)</span></button>
+    </div>
+
+    <div class="pg-panel" id="pgPanelSide" role="tabpanel" aria-labelledby="pgTabSide">
+      <ul class="sp-row" aria-label="Side projects" data-reveal style="--d:.1s"><!--SIDE_PROJECT_CARDS--></ul>
+      <div class="sp-foot">
+        <span class="sp-hint" aria-hidden="true">Swipe for more →</span>
+        <a class="sp-more" href="/side-projects">View the Side Projects page <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="pg-panel" id="pgPanelData" role="tabpanel" aria-labelledby="pgTabData" hidden>
+      <div class="pg-grid" id="playgroundGrid" data-reveal style="--d:.1s"><!-- injected from content.js --></div>
+    </div>
   </div>
 </section>
 
@@ -287,6 +304,7 @@ const html = `<!-- grain layers -->
         <ul>
           <li><a href="#work">Work</a></li>
           <li><a href="#about">About</a></li>
+          <li><a href="/side-projects">Side Projects</a></li>
           <li><a href="#playground">Playground</a></li>
           <li><a href="/site/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -325,6 +343,12 @@ const html = `<!-- grain layers -->
 
 <div id="toasts"></div>`;
 
+// Side-project cards are serialized (escaped) from the shared data module into the
+// legacy markup, so the homepage and /side-projects never hold separate copies.
+const pageHtml = html
+  .replace("<!--SIDE_PROJECT_COUNT-->", String(sideProjects.length))
+  .replace("<!--SIDE_PROJECT_CARDS-->", () => sideProjectCardsHtml(sideProjects));
+
 function loadScript(src: string): Promise<void> {
   return new Promise((resolve, reject) => {
     const s = document.createElement("script");
@@ -353,5 +377,5 @@ function Index() {
     };
   }, []);
 
-  return <div dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div dangerouslySetInnerHTML={{ __html: pageHtml }} />;
 }

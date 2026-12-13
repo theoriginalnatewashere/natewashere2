@@ -46,6 +46,11 @@ const navLinks = [
   { href: "/#contact", label: "Contact" },
 ];
 
+// Footer adds Side Projects after About; the header navigation stays unchanged.
+const footerLinks = navLinks.flatMap((link) =>
+  link.href === "/about" ? [link, { href: "/side-projects", label: "Side Projects" }] : [link],
+);
+
 function BrandMark({ size = 24 }: { size?: number }) {
   return (
     <svg viewBox="0 0 32 32" fill="currentColor" style={{ width: size, height: size }} aria-hidden="true">
@@ -344,7 +349,7 @@ function AboutPage() {
             <div>
               <h4>Explore</h4>
               <ul>
-                {navLinks.map((l) => (
+                {footerLinks.map((l) => (
                   <li key={l.href}>
                     <a href={l.href}>{l.label}</a>
                   </li>
