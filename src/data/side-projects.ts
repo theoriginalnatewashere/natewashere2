@@ -54,6 +54,8 @@ export const sideProjects: SideProject[] = [
       "A public directory of active neighbourhoods",
       "Installable on a phone as an app",
     ],
+    contribution:
+      "Product design, UX research, community interaction design, prototyping and application development.",
     stack: ["React", "TypeScript", "TanStack Start", "Tailwind CSS", "Supabase"],
     images: {
       desktop: {
@@ -87,6 +89,8 @@ export const sideProjects: SideProject[] = [
       "A list of community-added machines with their latest reading",
       "Available in English and Thai",
     ],
+    contribution:
+      "Product design, geospatial data exploration, interactive mapping, data visualization and application development.",
     stack: [
       "React",
       "TypeScript",
@@ -128,6 +132,8 @@ export const sideProjects: SideProject[] = [
       "Staff tools for cocktails, inventory, promotions and guest requests",
       "Available in English and Thai",
     ],
+    contribution:
+      "AI product design, conversational UX, recommendation experience design, prototyping and application development.",
     stack: ["React", "TypeScript", "TanStack Start", "Tailwind CSS", "Supabase", "AI SDK"],
     images: {
       desktop: {
