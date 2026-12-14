@@ -20,11 +20,11 @@ export const Route = createFileRoute("/about")({
           "From industrial design and entrepreneurship to data-driven design and human-centered AI.",
       },
       { property: "og:type", content: "profile" },
-      { property: "og:url", content: "https://natewashere2.lovable.app/about" },
+      { property: "og:url", content: "https://natewashere.com/about" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "canonical", href: "https://natewashere2.lovable.app/about" },
+      { rel: "canonical", href: "https://natewashere.com/about" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

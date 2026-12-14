@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://natewashere2.lovable.app/sitemap.xml
+Sitemap: https://natewashere.com/sitemap.xml

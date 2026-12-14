@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SideProjectsPage } from "@/components/SideProjectsPage";
 import { sideProjects } from "@/data/side-projects";
 
-const PAGE_URL = "https://natewashere2.lovable.app/side-projects";
+const PAGE_URL = "https://natewashere.com/side-projects";
 const names = sideProjects.map((project) => project.name);
 const nameList =
   names.length > 1
