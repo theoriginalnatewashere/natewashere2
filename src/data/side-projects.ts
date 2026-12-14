@@ -44,7 +44,7 @@ export const sideProjects: SideProject[] = [
     status: "Live",
     tagline:
       "A local community platform for asking for help, sharing things and getting to know the people living around you.",
-    url: "https://go-neighbours.lovable.app",
+    url: "https://go-neighbours.nate-4f6.workers.dev",
     motivation:
       "Neighbourhoods are full of people, skills and things to share, yet many of us barely know the people living a few doors away. Go Neighbours is built to make local communities more connected and more helpful.",
     capabilities: [
@@ -79,7 +79,7 @@ export const sideProjects: SideProject[] = [
     status: "Live",
     tagline:
       "A community map of reverse osmosis water dispensers, with pH and TDS readings reported by neighbours.",
-    url: "https://h2omap.lovable.app",
+    url: "https://h2o-map.nate-4f6.workers.dev",
     motivation:
       "H2O Map lets a community record where reverse osmosis water dispensers are and share pH and TDS readings, so anyone can see when a machine was last checked. Readings are for general screening only and cannot confirm water safety.",
     capabilities: [
