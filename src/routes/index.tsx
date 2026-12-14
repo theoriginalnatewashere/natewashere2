@@ -42,7 +42,7 @@ const html = `<!-- grain layers -->
 
 <!-- preloader -->
 <div id="preloader">
-  <svg viewBox="0 0 32 32" fill="none"><path d="M7 24V8h4l10 13.2V8h4v16h-4L11 10.8V24z" fill="#f0efec"/><rect x="26.5" y="21" width="3.5" height="3.5" fill="#ff4d00"/></svg>
+  <svg viewBox="0 0 32 32" fill="none"><path d="M7 24V8h4l10 13.2V8h4v16h-4L11 10.8V24z" fill="#000000"/><rect x="26.5" y="21" width="3.5" height="3.5" fill="#ff4d00"/></svg>
   <div id="preNum">000</div>
   <p>OPENING THE PORTFOLIO</p>
 </div>
