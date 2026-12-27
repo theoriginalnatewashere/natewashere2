@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { EasterEggHunt } from "@/components/EasterEggHunt";
 import type { SideProject } from "@/data/side-projects";
 
 const number = (index: number) => String(index + 1).padStart(2, "0");
@@ -160,6 +161,7 @@ export function SideProjectsPage({ projects }: { projects: SideProject[] }) {
       </main>
 
       <SiteFooter />
+      <EasterEggHunt />
     </div>
   );
 }

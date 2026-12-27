@@ -22,3 +22,4 @@
 - Side-project facts live only in `src/data/side-projects.ts`; the homepage injects escaped cards through comment markers in its legacy HTML and `/side-projects` renders the same data, so nothing is copied into `public/site/*.js`.
 - Keep the homepage `const html` literal free of `${}` interpolation (tests and the legacy scripts read it as plain markup); add dynamic content by replacing a comment marker into `pageHtml`.
 - New native React pages use `SiteChrome` for header, menu and footer; the footer Explore list is repeated in `index.tsx`, `about.tsx` and `SiteChrome.tsx`, so change all three together.
+- Mount EasterEggHunt inside each content page, not the root; this waits for native page hydration before adding portals, with progress shared through the original storage key.

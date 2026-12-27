@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { EasterEggHunt } from "@/components/EasterEggHunt";
 
 export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
@@ -391,6 +392,7 @@ function AboutPage() {
         </div>
       </footer>
 
+      <EasterEggHunt />
     </div>
   );
 }

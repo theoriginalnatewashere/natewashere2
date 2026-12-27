@@ -834,3 +834,38 @@ body.pp-open #ppProgress{display:block}
   .sp-jump ul{flex-direction:column;gap:0}
   .sp-actions .btn{width:100%;justify-content:center;min-height:48px}
 }
+
+/* Quiet, optional discovery layer; existing portfolio controls stay unchanged. */
+.foot-bottom:has(.egg-hunt){flex-wrap:wrap}
+.egg-hunt{flex:0 0 100%;order:-1;border-bottom:1px solid var(--line);padding:0 0 1.4rem;margin-bottom:.5rem;max-width:100%;text-transform:none;letter-spacing:normal}
+.egg-heading{display:flex;align-items:center;gap:1rem}
+.egg-heading h2{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.14em;font-weight:500;color:var(--silver)}
+.egg-heading>span{color:var(--orange);font-family:'IBM Plex Mono',monospace;font-size:.75rem}
+.egg-hunt>p{font-size:.78rem;max-width:65ch;margin:.6rem 0;color:var(--muted)}
+.egg-indicators{display:flex;gap:.5rem;list-style:none;margin:.8rem 0}
+.egg-indicators li{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line);color:var(--muted);font-size:.65rem}
+.egg-indicators .found{border-color:var(--orange);color:var(--orange)}
+.egg-hunt summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:.75rem;color:var(--silver)}
+.egg-hunt summary::before{content:'+';color:var(--orange);margin-right:.6rem}
+.egg-hunt details[open]>summary::before{content:'−'}
+.egg-clues{padding-left:1.4rem;font-size:.78rem;max-width:65ch}
+.egg-clues li{margin-bottom:.6rem}
+.egg-clues p,.egg-message{color:var(--silver);font-size:.8rem}
+.egg-message:empty{display:none}
+.egg-message p{margin:.6rem 0}
+.egg-help{font-size:.75rem;max-width:65ch;margin:.8rem 0;line-height:1.6}
+.egg-code{display:flex;flex-wrap:wrap;gap:.4rem}
+.egg-code button{width:44px;height:44px;border:1px solid var(--line);font-family:'IBM Plex Mono',monospace;transition:border-color .25s,color .25s}
+.egg-code button:hover{border-color:var(--orange);color:var(--orange)}
+.egg-block{position:absolute;left:calc(74% - 22px);top:calc(46% - 22px);z-index:5;width:44px;height:44px;color:var(--silver);font-size:1.3rem;opacity:.65;transition:color .25s,opacity .25s}
+.egg-block:hover,.egg-block:focus-visible{color:var(--orange);opacity:1}
+.egg-play{flex:none;width:44px;height:44px;align-self:flex-end;border:1px solid var(--line);color:var(--muted);font-family:'IBM Plex Mono',monospace;transition:color .25s,border-color .25s}
+.egg-play:hover,.egg-play:focus-visible{color:var(--orange);border-color:var(--orange)}
+.hero-plus[role=button]{cursor:pointer}
+.hero-plus[role=button]:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+@media(max-width:760px){.egg-block{left:calc(85.5% - 22px)}.egg-play{align-self:flex-start}.egg-hunt>p{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.egg-block,.egg-play,.egg-code button{transition:none}}
+.egg-notice{position:fixed;right:4vw;bottom:calc(90px + env(safe-area-inset-bottom));z-index:250;width:min(360px,92vw);border:1px solid var(--orange);background:var(--panel);color:var(--text);padding:1rem 3rem 1rem 1rem;font-size:.85rem;line-height:1.6}
+.egg-notice p+p{margin-top:.5rem;color:var(--silver)}
+.egg-notice button{position:absolute;right:0;top:0;width:44px;height:44px;color:var(--silver);font-size:1.25rem}
+.egg-notice-empty{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

@@ -1,3 +1,7 @@
+# Easter egg parity
+- [x] Reuse Natewashere's five interactions, exact messages, footer, clues and persistence.
+- [x] Forty focused tests passed; desktop, touch, keyboard, dark mode, reload and cross-page persistence verified; production build passed.
+
 # Side Projects
 - [x] Playground switcher (Side Projects default / Questions in Data) with three product cards; phone carousel, three columns from 768px.
 - [x] /side-projects editorial page, quick-jump links, footer links on all pages, sitemap and search details.

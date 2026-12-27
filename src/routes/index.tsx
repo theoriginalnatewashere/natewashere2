@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { sideProjects } from "@/data/side-projects";
 import { sideProjectCardsHtml } from "@/data/side-project-cards";
+import { EasterEggHunt } from "@/components/EasterEggHunt";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -377,5 +378,5 @@ function Index() {
     };
   }, []);
 
-  return <div dangerouslySetInnerHTML={{ __html: pageHtml }} />;
+  return <><div dangerouslySetInnerHTML={{ __html: pageHtml }} /><EasterEggHunt /></>;
 }
